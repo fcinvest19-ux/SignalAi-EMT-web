@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" href="logo-opportia.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpportIA — Cabinets de performance opérationnelle et cash</title>
+  <meta name="description" content="OpportIA croise les comptes déposés de 1 441 ETI industrielles, leur actualité et leur surveillance financière pour repérer le moment où un levier de stocks, de BFR ou de marge rencontre une fenêtre de décision." />
+  <link rel="canonical" href="https://opportia.fr/cabinets-performance" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Le moment où une ETI industrielle écoute une proposition sur ses stocks, ses usines et sa marge" />
+  <meta property="og:description" content="Comptes déposés, actualité et surveillance financière de 1 441 ETI, croisés pour repérer les situations dont la fenêtre de décision est encore ouverte." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://opportia.fr/cabinets-performance" />
+  <meta property="og:image" content="https://opportia.fr/og-cabinets-performance.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="OpportIA" />
+  <meta property="og:locale" content="fr_FR" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Le moment où une ETI industrielle écoute une proposition sur ses stocks, ses usines et sa marge" />
+  <meta name="twitter:description" content="Comptes déposés, actualité et surveillance financière de 1 441 ETI, croisés pour repérer les situations dont la fenêtre de décision est encore ouverte." />
+  <meta name="twitter:image" content="https://opportia.fr/og-cabinets-performance.png" />
+  <style>
+    /* Charte reprise de index.html (S305.1). Seul écart : --accent-btn, plus foncé, pour un contraste AA du texte blanc des boutons. */
+    :root {
+      --bg:         #0f172a;
+      --panel:      #111827;
+      --panel-2:    #1e293b;
+      --line:       #334155;
+      --text:       #e2e8f0;
+      --muted:      #94a3b8;
+      --title:      #f1f5f9;
+      --accent:     #F05A1E;
+      --accent-btn: #C2410C;
+      --accent-btn-hover: #9a3412;
+      --soft:       #fed7aa;
+      --max:        1120px;
+      --radius:     18px;
+      --shadow:     0 18px 40px rgba(0,0,0,.28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 76px; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left,  rgba(240,90,30,.07),  transparent 30%),
+        radial-gradient(circle at 80% 20%,   rgba(37,99,235,.10),  transparent 22%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a.link { color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
+
+    .container { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+    .narrow { max-width: 860px; }
+
+    /* ── TOPBAR ─────────────────────────────────── */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(15,23,42,.86);
+      border-bottom: 1px solid rgba(148,163,184,.12);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 12px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: var(--title); }
+    .logo-img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+
+    /* ── BUTTONS ─────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 13px 22px; border-radius: 10px; border: 1px solid transparent;
+      font-weight: 600; font-size: 15px; cursor: pointer; text-align: center;
+    }
+    .btn-accent { background: var(--accent-btn); color: #fff; box-shadow: 0 8px 20px rgba(240,90,30,.22); }
+    .btn-accent:hover { background: var(--accent-btn-hover); }
+    .btn-secondary { background: rgba(31,41,55,.7); border-color: rgba(148,163,184,.22); color: var(--text); }
+    .btn-secondary:hover { border-color: rgba(148,163,184,.44); }
+    .btn-sm { padding: 9px 16px; font-size: 13px; border-radius: 8px; }
+    .btn:focus-visible, a:focus-visible { outline: 2px solid var(--soft); outline-offset: 3px; }
+
+    /* ── COMMON ──────────────────────────────────── */
+    .card {
+      background: linear-gradient(180deg, rgba(17,24,39,.92), rgba(15,23,42,.96));
+      border: 1px solid rgba(148,163,184,.14);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      display: inline-flex; padding: 6px 12px; border-radius: 999px;
+      background: rgba(240,90,30,.12); border: 1px solid rgba(240,90,30,.28);
+      color: var(--soft); font-size: 12px; font-weight: 700; letter-spacing: .03em;
+    }
+    h1 { margin: 16px 0 14px; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -.02em; color: var(--title); }
+    h2 { margin: 0 0 10px; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.2; letter-spacing: -.02em; color: var(--title); }
+    h3 { margin: 0 0 8px; font-size: 17px; color: var(--title); }
+    .lead { margin: 0 0 24px; color: var(--muted); font-size: 17px; line-height: 1.65; max-width: 780px; }
+    .muted { color: var(--muted); }
+    .section { padding: 40px 0; }
+    .section-heading { margin-bottom: 22px; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .box { padding: 24px; }
+    .box p { margin: 0; color: var(--muted); font-size: 15px; }
+    .note { margin: 14px 0 0; font-size: 13px; color: var(--muted); font-style: italic; }
+
+    /* Marqueur de décision en attente — visible à dessein, à retirer avant mise en ligne */
+    .tbd {
+      display: inline-block; padding: 2px 8px; margin: 0 2px; border-radius: 6px;
+      background: #fde047; color: #1c1917; font-size: 12px; font-weight: 800; font-style: normal;
+      letter-spacing: .02em; vertical-align: middle;
+    }
+
+    /* ── HERO ────────────────────────────────────── */
+    .hero { padding: 48px 0 28px; }
+    .hero-copy { padding: 40px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-bottom: 22px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .meta-pill {
+      padding: 8px 12px; border-radius: 10px; background: rgba(15,23,42,.85);
+      border: 1px solid rgba(148,163,184,.12); color: var(--muted); font-size: 13px;
+    }
+    .meta-pill strong { color: var(--title); }
+
+    /* ── PRINCIPE ────────────────────────────────── */
+    .principle {
+      margin: 0; padding: 26px 30px; border-left: 3px solid var(--accent);
+      background: rgba(240,90,30,.06); border-radius: 8px;
+      color: var(--title); font-size: clamp(17px, 2vw, 21px); line-height: 1.6;
+    }
+    .principle strong { color: var(--soft); font-weight: 700; }
+    .frontier { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; font-size: 14px; }
+    .step { padding: 7px 12px; border-radius: 8px; font-weight: 600; }
+    .step.on  { background: rgba(240,90,30,.14); border: 1px solid rgba(240,90,30,.32); color: var(--soft); }
+    .step.off { background: rgba(31,41,55,.7); border: 1px solid rgba(148,163,184,.22); color: var(--text); }
+    .frontier .sep { color: var(--muted); }
+    .frontier .bar { width: 2px; height: 26px; background: var(--muted); margin: 0 6px; }
+
+    /* ── TABLES (empilées sur mobile) ────────────── */
+    .tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .tbl th, .tbl td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid rgba(148,163,184,.14); }
+    .tbl thead th { color: var(--soft); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid rgba(240,90,30,.35); }
+    .tbl td { color: var(--muted); }
+    .tbl td:first-child { color: var(--title); font-weight: 600; }
+    .tbl tbody tr:last-child td { border-bottom: 0; }
+    .tbl-wrap { padding: 8px 10px; }
+
+    /* ── FICHE ───────────────────────────────────── */
+    .fiche { padding: 30px; border-color: rgba(240,90,30,.32); box-shadow: 0 18px 40px rgba(240,90,30,.10); }
+    .fiche-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    .fiche-name { font-size: 20px; font-weight: 700; color: var(--title); }
+    .fiche-tag { color: var(--muted); font-size: 15px; margin-top: 4px; max-width: 640px; }
+    .kv { display: grid; grid-template-columns: 150px 1fr; gap: 0; margin: 0 0 18px; border-top: 1px solid rgba(148,163,184,.14); }
+    .kv dt, .kv dd { margin: 0; padding: 10px 0; border-bottom: 1px solid rgba(148,163,184,.14); font-size: 14px; }
+    .kv dt { color: var(--soft); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding-top: 12px; }
+    .kv dd { color: var(--text); }
+    .fiche-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; }
+    .panel { padding: 18px 20px; border-radius: 14px; background: rgba(15,23,42,.82); border: 1px solid rgba(148,163,184,.12); }
+    .panel .lbl { display: block; color: var(--soft); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+    .panel p { margin: 0; font-size: 15px; color: var(--text); }
+    .panel + .panel { margin-top: 14px; }
+    .figure { font-size: 22px; font-weight: 800; color: var(--title); letter-spacing: -.01em; }
+    .check { margin-top: 16px; padding: 14px 18px; border-radius: 12px; border: 1px dashed rgba(148,163,184,.35); font-size: 14px; color: var(--muted); }
+    .check strong { color: var(--title); }
+
+    /* ── ENTONNOIR ───────────────────────────────── */
+    .funnel { padding: 26px 28px; margin-top: 18px; }
+    .frow { display: grid; grid-template-columns: 76px 1fr; gap: 6px 16px; align-items: center; padding: 8px 0; }
+    .fnum { font-size: 24px; font-weight: 800; color: var(--title); text-align: right; font-variant-numeric: tabular-nums; }
+    .ftrack { height: 10px; border-radius: 999px; background: rgba(148,163,184,.12); overflow: hidden; }
+    .fbar { display: block; height: 100%; background: var(--accent); border-radius: 999px; min-width: 6px; }
+    .flbl { grid-column: 2; font-size: 14px; color: var(--muted); }
+    .flbl strong { color: var(--text); }
+
+    /* ── VOLUME ──────────────────────────────────── */
+    .stat { font-size: 34px; font-weight: 800; color: var(--title); letter-spacing: -.02em; line-height: 1.1; margin-bottom: 8px; }
+
+    /* ── CONVERSION ──────────────────────────────── */
+    .convert { padding: 40px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 32px; align-items: center; border-color: rgba(240,90,30,.32); }
+    .convert p { color: var(--muted); font-size: 16px; margin: 0 0 22px; }
+    .mail-preview { padding: 20px 22px; border-radius: 14px; background: rgba(15,23,42,.82); border: 1px solid rgba(148,163,184,.12); font-size: 14px; color: var(--muted); }
+    .mail-preview .lbl { color: var(--soft); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; display: block; margin-bottom: 8px; }
+    .mail-preview div { padding: 6px 0; border-bottom: 1px solid rgba(148,163,184,.12); }
+    .mail-preview div:last-child { border-bottom: 0; }
+
+    /* ── FAQ ─────────────────────────────────────── */
+    .faq { display: grid; gap: 12px; }
+    .faq article { padding: 20px 24px; }
+    .faq h3 { font-size: 16px; }
+    .faq p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer { padding: 20px 0 36px; }
+    .footer-line {
+      padding-top: 18px; border-top: 1px solid rgba(148,163,184,.12);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      color: var(--muted); font-size: 13px;
+    }
+    .footer-line a { color: var(--muted); }
+    .footer-line a:hover { color: var(--text); }
+
+    /* ── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 980px) {
+      .grid-3, .grid-2, .fiche-grid, .convert { grid-template-columns: 1fr; }
+      .hero-copy, .convert, .fiche { padding: 24px; }
+    }
+    @media (max-width: 720px) {
+      .hero { padding-top: 28px; }
+      .hero-actions .btn { width: 100%; }
+      .topbar .btn-sm { display: none; }
+      .principle { padding: 20px 22px; }
+      .kv { grid-template-columns: 1fr; }
+      .kv dt { border-bottom: 0; padding-bottom: 0; }
+      .frontier .bar { display: none; }
+
+      /* Tableaux : une carte par ligne, l'en-tête de colonne devient une étiquette */
+      .tbl thead { display: none; }
+      .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; width: 100%; }
+      .tbl tr { padding: 12px 4px; border-bottom: 1px solid rgba(148,163,184,.18); }
+      .tbl tbody tr:last-child { border-bottom: 0; }
+      .tbl td { border: 0; padding: 4px 6px; }
+      .tbl td::before {
+        content: attr(data-label); display: block; color: var(--soft);
+        font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── TOPBAR ──────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./" class="brand" aria-label="OpportIA — accueil">
+        <img src="logo-opportia.png" alt="" class="logo-img">
+        <span>Opport<span style="color:#F05A1E">IA</span></span>
+      </a>
+      <a class="btn btn-accent btn-sm"
+         href="mailto:cchauvin@opportia.fr?subject=Trois%20situations%20%E2%80%94%20%5Bnom%20du%20cabinet%5D&amp;body=Secteurs%20%3A%20%0D%0ATaille%20d%27entreprise%20%3A%20%0D%0AR%C3%A9gions%20%3A%20">Recevoir trois situations</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ── 1 · EN-TÊTE ─────────────────────────────────── -->
+    <section class="hero">
+      <div class="container">
+        <div class="card hero-copy">
+          <span class="eyebrow">Pour les cabinets de performance opérationnelle, industrielle et cash</span>
+          <h1>Le moment où une ETI industrielle écoute une proposition sur ses stocks, ses usines et sa marge</h1>
+          <p class="lead">
+            OpportIA croise les comptes déposés de 1 441 ETI, leur actualité et leur surveillance
+            financière pour repérer les situations dont la fenêtre de décision est encore ouverte.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-accent"
+               href="mailto:cchauvin@opportia.fr?subject=Trois%20situations%20%E2%80%94%20%5Bnom%20du%20cabinet%5D&amp;body=Secteurs%20%3A%20%0D%0ATaille%20d%27entreprise%20%3A%20%0D%0AR%C3%A9gions%20%3A%20">
+              Recevoir trois situations sur votre cœur de cible
+            </a>
+            <a class="link" href="#fiche">Voir une fiche type</a>
+          </div>
+          <p class="muted" style="margin:-8px 0 20px; font-size:14px;">Ou écrivez directement à <strong style="color:var(--text);">cchauvin@opportia.fr</strong> : secteurs, taille, régions.</p>
+          <div class="hero-meta">
+            <span class="meta-pill"><strong>1 441</strong> ETI industrielles et de négoce suivies</span>
+            <span class="meta-pill">Comptes relus sur quatre à cinq exercices</span>
+            <span class="meta-pill">Une fenêtre datée par situation</span>
+            <span class="meta-pill">Lecture de situations activables</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 2 · LE PRINCIPE ─────────────────────────────── -->
+    <section class="section" style="padding-top:12px;">
+      <div class="container narrow">
+        <div style="display:flex; align-items:center; gap:28px; flex-wrap:wrap;">
+          <img src="logo-opportia-carre.png" alt="OpportIA"
+               style="width:108px; height:108px; border-radius:20px; object-fit:cover; flex-shrink:0;">
+        <blockquote class="principle" style="flex:1; min-width:240px;">
+          Un levier sans événement, c'est un diagnostic que personne n'a demandé.
+          Un événement sans levier, c'est une actualité.
+          <strong>Les deux ensemble, c'est un moment où une direction générale écoute une proposition.</strong>
+        </blockquote>
+        </div>
+        <div class="frontier" aria-label="Répartition des rôles">
+          <span class="step on">Lire</span><span class="sep">→</span>
+          <span class="step on">Interpréter</span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="step off">Engager</span><span class="sep">→</span>
+          <span class="step off">Transformer en mission</span>
+        </div>
+        <p class="note" style="font-style:normal;">OpportIA lit et interprète des situations activables. Votre cabinet engage et transforme en mission. Nous ne faisons ni conseil ni diagnostic.</p>
+      </div>
+    </section>
+
+    <!-- ── 3 · CE QUE LE CROISEMENT APPORTE ────────────── -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading narrow">
+          <h2>Ce que le croisement apporte par rapport à la presse</h2>
+          <p>La presse dit qu'un événement a eu lieu. Elle ne dit pas si l'entreprise a, à ce moment-là, un problème de stocks, de marge ou de cash.</p>
+        </div>
+        <div class="card tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr><th scope="col">La presse et votre réseau vous disent</th><th scope="col">OpportIA ajoute</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="La presse et votre réseau">Qu'un fonds est entré, qu'un site s'agrandit, qu'un dirigeant change</td>
+                <td data-label="OpportIA ajoute">Si l'entreprise a, à ce moment-là, un écart de stocks, de BFR ou de marge par rapport à son secteur et à son propre historique</td>
+              </tr>
+              <tr>
+                <td data-label="La presse et votre réseau">L'événement, une fois</td>
+                <td data-label="OpportIA ajoute">L'état de la fenêtre : ouverte, jusqu'à quand, pour quel interlocuteur</td>
+              </tr>
+              <tr>
+                <td data-label="La presse et votre réseau">Ce qui est public</td>
+                <td data-label="OpportIA ajoute">Des signaux de surveillance financière qui ne le sont pas, restitués en nature et en date</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 4 · FICHE TYPE (cas A du book V2) ───────────── -->
+    <section class="section" id="fiche">
+      <div class="container">
+        <div class="section-heading narrow">
+          <h2>Une fiche type</h2>
+          <p>Ce que contient la lecture d'une situation.</p>
+        </div>
+        <article class="card fiche">
+          <div class="fiche-head">
+            <div>
+              <div class="fiche-name">ETI de l'industrie de santé</div>
+              <div class="fiche-tag">Une rentabilité de premier plan, des stocks et un BFR qui gonflent : la conversion en cash, premier chantier du nouvel investisseur.</div>
+            </div>
+            <span class="eyebrow">Changement de contrôle</span>
+          </div>
+
+          <dl class="kv">
+            <dt>Événement</dt>
+            <dd>Entrée d'un nouvel investisseur annoncée fin 2025 · finalisation au printemps 2026</dd>
+            <dt>Fenêtre</dt>
+            <dd>Ouverte · le plan de création de valeur se construit dans les 12 mois suivant la finalisation, soit jusqu'au printemps 2027</dd>
+            <dt>Ancienneté</dt>
+            <dd>Annonce il y a 11 mois, finalisation il y a 7 mois</dd>
+            <dt>Entreprise</dt>
+            <dd>ETI sous LBO à rayonnement international, CA de la société française de 250 à 350 M€ · industrie de santé</dd>
+          </dl>
+
+          <div class="fiche-grid">
+            <div>
+              <div class="panel">
+                <span class="lbl">Lecture</span>
+                <p>La rentabilité est exceptionnelle et l'EBE progresse en valeur avec la croissance (CA multiplié par 1,5 en trois ans). Le sujet n'est pas la marge : les stocks passent de 88 à <strong>101 jours de CA</strong> (médiane du secteur : 75 jours) et le BFR de 141 à 197 jours. La croissance est financée par l'exploitation : c'est un levier supply chain, pas un sujet de survie.</p>
+              </div>
+              <div class="panel">
+                <span class="lbl">Pourquoi maintenant</span>
+                <p>Chaque recomposition du tour de table remet à jour le plan de création de valeur : les actionnaires attendent que la croissance se convertisse en cash.</p>
+              </div>
+            </div>
+            <div>
+              <div class="panel">
+                <span class="lbl">Levier et gisement indicatif</span>
+                <div class="figure">2,6 à 5,2 M€ de stocks</div>
+                <p class="muted" style="font-size:14px; margin-top:4px;">Base historique, la plus prudente. Stocks (planification, niveaux de sécurité, produits à rotation lente), puis BFR.</p>
+              </div>
+              <div class="panel">
+                <span class="lbl">Fonctions à approcher</span>
+                <p>Directeur général · Directeur financier · Directeur des opérations industrielles · Operating partner des fonds</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="check">
+            <strong>À vérifier avant contact :</strong> date exacte de finalisation de l'entrée au capital ; comptes consolidés du groupe (la société française porte une partie de l'activité mondiale).
+          </div>
+        </article>
+        <p class="note">Situation réelle, pseudonymisée. L'identité est communiquée à l'échange.</p>
+      </div>
+    </section>
+
+    <!-- ── 5 · LA MÉTHODE ──────────────────────────────── -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading narrow">
+          <h2>La méthode, sans survente</h2>
+          <p>Chaque ETI est comparée à la médiane de son secteur et à son propre historique. Un événement n'est retenu que s'il tombe sur un levier.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card box">
+            <h3>Stocks et BFR</h3>
+            <p>Gisement indicatif : 30 à 60 % de l'écart le plus prudent, à la médiane du secteur ou au meilleur niveau de l'entreprise sur quatre ans.</p>
+          </article>
+          <article class="card box">
+            <h3>Marge</h3>
+            <p>Une érosion d'EBE est un écart à expliquer, pas un potentiel. Nous le chiffrons, vous l'instruisez.</p>
+          </article>
+          <article class="card box">
+            <h3>Ce que nous écartons</h3>
+            <p>Les entreprises déjà en retournement : la fenêtre d'une optimisation opérationnelle y est refermée.</p>
+          </article>
+        </div>
+
+        <div class="card funnel" aria-label="Sélection de novembre 2026">
+          <h3 style="margin-bottom:10px;">Du portefeuille à la sélection — arrêté au 26 novembre 2026</h3>
+          <div class="frow">
+            <span class="fnum">1 441</span><span class="ftrack"><span class="fbar" style="width:100%"></span></span>
+            <span class="flbl"><strong>ETI industrielles et de négoce suivies</strong> en France</span>
+          </div>
+          <div class="frow">
+            <span class="fnum">1 099</span><span class="ftrack"><span class="fbar" style="width:76%"></span></span>
+            <span class="flbl"><strong>évaluables</strong> : comptes récents publiés, ni procédure collective ni situation financière déjà critique</span>
+          </div>
+          <div class="frow">
+            <span class="fnum">97</span><span class="ftrack"><span class="fbar" style="width:7%"></span></span>
+            <span class="flbl"><strong>au-dessus du seuil</strong> de sélection</span>
+          </div>
+          <div class="frow">
+            <span class="fnum">21</span><span class="ftrack"><span class="fbar" style="width:1.5%"></span></span>
+            <span class="flbl"><strong>avec un levier significatif et un déclencheur récent vérifié</strong></span>
+          </div>
+          <div class="frow">
+            <span class="fnum">8</span><span class="ftrack"><span class="fbar" style="width:1%"></span></span>
+            <span class="flbl"><strong>présentées dans notre book</strong> : fenêtre ouverte ou à préparer, levier opérationnel lisible</span>
+          </div>
+          <p class="note">Photographie au 26 novembre, pas un volume mensuel. Les ordres de grandeur sont indicatifs : des hypothèses à valider par votre propre instruction.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 6 · LES SITUATIONS SUIVIES ─────────────────── -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading narrow">
+          <h2>Les situations suivies, et combien de temps elles restent ouvertes</h2>
+          <p>La fenêtre, c'est la période où la direction arbitre et peut encore choisir un conseil : avant, rien ne la pousse à écouter ; après, les choix sont faits. Une situation n'est transmise que si sa fenêtre est encore ouverte, et elle arrive avec l'état de sa fenêtre.</p>
+        </div>
+        <div class="card tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr><th scope="col">Type de situation</th><th scope="col">Durée de la fenêtre</th><th scope="col">Enjeu opérationnel</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Situation">LBO ou nouvel investisseur</td><td data-label="Durée de la fenêtre">100 premiers jours à 12 mois</td><td data-label="Enjeu opérationnel">Plan de création de valeur, stocks, conversion de l'EBE en cash</td></tr>
+              <tr><td data-label="Situation">Intégration dans un groupe</td><td data-label="Durée de la fenêtre">3 à 12 mois après le closing</td><td data-label="Enjeu opérationnel">Empreinte industrielle, achats, synergies de sites</td></tr>
+              <tr><td data-label="Situation">Séparation d'un groupe ou cession</td><td data-label="Durée de la fenêtre">De l'annonce au closing</td><td data-label="Enjeu opérationnel">Autonomie des fonctions, déstockage, marge présentable</td></tr>
+              <tr><td data-label="Situation">Nouveau site ou extension</td><td data-label="Durée de la fenêtre">De l'annonce à la mise en service</td><td data-label="Enjeu opérationnel">Montée en cadence, transfert de lignes, absorption</td></tr>
+              <tr><td data-label="Situation">Plan de réduction des coûts</td><td data-label="Durée de la fenêtre">De l'annonce à 12 mois</td><td data-label="Enjeu opérationnel">Productivité, coûts fixes, BFR</td></tr>
+              <tr><td data-label="Situation">Nouveau DG ou DAF</td><td data-label="Durée de la fenêtre">3 à 6 premiers mois</td><td data-label="Enjeu opérationnel">État des lieux, marges de manœuvre</td></tr>
+              <tr><td data-label="Situation">Signal de surveillance financière</td><td data-label="Durée de la fenêtre">0 à 6 mois</td><td data-label="Enjeu opérationnel">Cash, stocks, conditions fournisseurs</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 7 · DIFFUSION ET VOLUME ─────────────────────── -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading narrow">
+          <h2>Ce qui se réserve</h2>
+          <p>Le signal public appartient à tous. Ce qui se réserve, c'est la situation lue, au moment où vous décidez d'y aller.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card box">
+            <h3>La lecture approfondie</h3>
+            <p>L'analyse de la situation et les décideurs visés, avec leurs profils LinkedIn.</p>
+          </article>
+          <article class="card box" style="border-color:rgba(240,90,30,.32);">
+            <h3>La réservation</h3>
+            <p>Les coordonnées professionnelles, des emails pré-rédigés et un kit d'appel.</p>
+            <p style="margin-top:10px; color:var(--text);">Chaque situation que vous réservez vous est réservée pendant 14 jours calendaires, prolongeables. Pendant ce temps, aucun autre cabinet de votre métier ne la voit.</p>
+          </article>
+        </div>
+        <p class="note" style="font-style:normal; margin-bottom:22px;">Par défaut, chaque situation se réserve une à une, pendant le pilote comme après : trois cabinets au plus par métier sont en pilote en même temps, nous vous disons combien, et la première réservation l'emporte. Un cabinet qui veut l'ensemble du flux de son métier peut en demander l'exclusivité nationale, sur engagement annuel : il est alors le seul.</p>
+        <div class="grid-2">
+          <article class="card box">
+            <div class="stat">≈ 20</div>
+            <p>situations ouvertes en France à un instant donné, côté sources publiques.</p>
+          </article>
+          <article class="card box">
+            <div class="stat">≈ 10 / mois</div>
+            <p>signaux de surveillance financière à l'échelle nationale, sur des ETI industrielles saines dotées d'un levier opérationnel (11 en novembre 2026).</p>
+          </article>
+        </div>
+        <p class="note">Premier mois d'observation.</p>
+      </div>
+    </section>
+
+    <!-- ── 8 · JUGER SUR PIÈCES ────────────────────────── -->
+    <section class="section" id="juger">
+      <div class="container">
+        <div class="card convert">
+          <div>
+            <h2>Plutôt qu'une démonstration</h2>
+            <p>Indiquez votre cœur de cible : secteurs, taille, régions. Vous recevez, sous une semaine, trois situations à fenêtre ouverte, chacune avec la date de son événement, à comparer avec votre CRM. Ces trois situations vous sont réservées pendant 14 jours : aucun autre cabinet de votre métier ne les reçoit. Si votre cœur de cible n'en compte pas trois, nous vous le dirons. Si elles y figurent déjà, nous le saurons tous les deux.</p>
+            <a class="btn btn-accent"
+               href="mailto:cchauvin@opportia.fr?subject=Trois%20situations%20%E2%80%94%20%5Bnom%20du%20cabinet%5D&amp;body=Secteurs%20%3A%20%0D%0ATaille%20d%27entreprise%20%3A%20%0D%0AR%C3%A9gions%20%3A%20">
+              Recevoir trois situations sur votre cœur de cible
+            </a>
+          </div>
+          <div class="mail-preview" aria-label="Contenu du message prérempli">
+            <span class="lbl">Trois lignes suffisent</span>
+            <div>Secteurs :</div>
+            <div>Taille d'entreprise :</div>
+            <div>Régions :</div>
+            <p class="note" style="margin-top:10px;">Un simple courriel à cchauvin@opportia.fr. Pas de formulaire, pas de donnée collectée sur cette page.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 9 · QUI EST DERRIÈRE ────────────────────────── -->
+    <section class="section">
+      <div class="container narrow">
+        <article class="card box" style="padding:28px;">
+          <h2 style="font-size:22px;">Qui est derrière OpportIA</h2>
+          <p style="font-size:16px; color:var(--text);">
+            <strong>Cédric Chauvin</strong>, ingénieur Centrale Paris, trente ans de transformation d'organisations,
+            de processus et de systèmes d'information. Expériences dans l'industrie : chimie appliquée au textile
+            (fibres et polymères), construction automobile (ferrage), laboratoire d'analyse agroalimentaire,
+            conseil en management de projet.
+          </p>
+          <p style="margin-top:12px;">OpportIA est exploitée par FC-Invest SASU, à Nantes.</p>
+          <p style="margin-top:12px;"><a class="link" href="https://www.linkedin.com/in/cedric-chauvin-mt-dsi/" target="_blank" rel="noopener">Profil LinkedIn de Cédric Chauvin</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── 10 · QUESTIONS FRÉQUENTES ───────────────────── -->
+    <section class="section">
+      <div class="container narrow">
+        <div class="section-heading">
+          <h2>Questions fréquentes</h2>
+        </div>
+        <div class="faq">
+          <article class="card">
+            <h3>D'où viennent les données ?</h3>
+            <p>Des comptes annuels déposés, publiés en open data, relus sur quatre à cinq exercices ; de la presse économique et professionnelle, suivie par recherche ciblée ; et d'un service de surveillance financière sous contrat, dont nous restituons la nature et la date du signal, jamais une note, un montant ou un rapport.</p>
+          </article>
+          <article class="card">
+            <h3>Citez-vous le signal financier à l'entreprise ?</h3>
+            <p>Jamais. Il indique où regarder et quand. L'approche s'appuie sur l'événement public : plan de coûts, nouvelle ligne, changement d'actionnaire.</p>
+          </article>
+          <article class="card">
+            <h3>Faites-vous la prise de contact ?</h3>
+            <p>Non. Elle reste le métier du cabinet. Chaque fiche indique les fonctions à approcher et ce qu'il faut vérifier avant.</p>
+          </article>
+          <article class="card">
+            <h3>Comment se déroule un pilote ?</h3>
+            <p>Trois mois. Les situations de votre cœur de cible vous parviennent au même moment qu'aux autres cabinets de votre métier en pilote, trois au plus ; la première réservation l'emporte, dans la limite de cinq réservations actives à la fois. Au terme, le bilan compte les situations reçues, celles que votre CRM connaissait déjà et les rendez-vous obtenus. Ensuite, la même règle de réservation, situation par situation : un abonnement mensuel, puis selon l'usage. Si vous préférez l'ensemble du flux de votre métier, l'exclusivité nationale remplace la réservation : un seul cabinet, sur un an, sans course à la réservation.</p>
+          </article>
+          <article class="card">
+            <h3>Comment recevez-vous les situations ?</h3>
+            <p>Sur votre portail. Un email vous prévient de chaque nouvelle situation et vous y renvoie ; l'analyse se lit sur le portail.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER (identique au site + mention de licence) ── -->
+  <footer>
+    <div class="container footer-line">
+      <span>OpportIA — marque exploitée sous licence par FC-Invest SASU · RCS Nantes 915 407 589</span>
+      <span style="display:flex; gap:18px; flex-wrap:wrap;">
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="sous-traitants.html">Sous-traitants</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="mailto:contact@opportia.fr">contact@opportia.fr</a>
+      </span>
+    </div>
+  </footer>
+
+</body>
+</html>
