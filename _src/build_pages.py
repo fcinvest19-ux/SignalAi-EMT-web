@@ -18,7 +18,7 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
-PAGES = ["cabinets-retournement"]
+PAGES = ["cabinets-retournement", "cabinets-performance"]
 MARQUEUR = re.compile(r"\{\{([a-z0-9_]+)\}\}")
 
 

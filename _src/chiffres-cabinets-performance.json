@@ -1,0 +1,131 @@
+{
+  "_lisez_moi": "Source UNIQUE des chiffres de cabinets-performance.html (S355.1, 01/12/2026). Ne jamais saisir un chiffre dans le HTML : modifier ce fichier puis lancer python3 _src/build_pages.py. Chaque chiffre porte sa valeur affichée, sa définition, sa source et sa date de calcul. Les largeurs des barres de l'entonnoir restent dans le gabarit (présentation) : les recalculer si l'entonnoir change. Les fenêtres de récence (12, 18, 24 mois) et les durées de fenêtre du tableau des situations sont des règles de méthode, pas des mesures : elles restent dans le gabarit. Dossier _src/ non publié par GitHub Pages.",
+  "chiffres": {
+    "date_arrete": {
+      "affichage": "26 novembre 2026",
+      "valeur": "2026-11-26",
+      "definition": "Date de la photographie de l'entonnoir (sortie de score.py --france). Récence des déclencheurs calculée à cette date.",
+      "source": "local/s351/scores_france.tsv du 26/11 (repo EMT, hors git) ; recalcul du 01/12 identique",
+      "date_calcul": "2026-11-26"
+    },
+    "eti_suivies": {
+      "affichage": "1 441",
+      "valeur": 1441,
+      "definition": "ETI industrielles et de négoce de l'univers France suivies par OpportIA (comptes déposés, actualité, surveillance financière). Dont 114 sans aucun compte public et 185 aux comptes anciens ou confidentiels : d'où « suit », jamais « croise les comptes de ».",
+      "source": "scripts/s351/score.py --france, local/s351/univers.tsv (repo EMT)",
+      "date_calcul": "2026-12-01"
+    },
+    "eti_evaluables": {
+      "affichage": "1 099",
+      "valeur": 1099,
+      "definition": "ETI sans exclusion : comptes récents publiés (X4 = 299 exclues), pas de procédure collective (X1 = 22), pas de situation financière déjà critique (X2 = 42).",
+      "source": "scripts/s351/score.py --france, local/s351/scores_france.tsv",
+      "date_calcul": "2026-12-01"
+    },
+    "seuil_score": {
+      "affichage": "55",
+      "valeur": 55,
+      "definition": "Seuil de sélection sur un score sur 100 : adéquation au métier /40, leviers /32, déclencheurs /28.",
+      "source": "scripts/s351/score.py (constante de sélection)",
+      "date_calcul": "2026-12-01"
+    },
+    "eti_seuil": {
+      "affichage": "97",
+      "valeur": 97,
+      "definition": "ETI évaluables dont le score est d'au moins 55 sur 100.",
+      "source": "scripts/s351/score.py --france, local/s351/scores_france.tsv",
+      "date_calcul": "2026-12-01"
+    },
+    "eti_levier_declencheur": {
+      "affichage": "21",
+      "valeur": 21,
+      "definition": "ETI à 55 points et plus, avec un levier significatif (max T1, T2, T3 ≥ 6) et au moins un déclencheur récent : 365 jours pour un dirigeant, un site ou un ERP, 548 jours pour une croissance externe, 730 jours pour un LBO. Les 21 ont toutes une ligne de presse vérifiée à la main ; 2 seulement ont un événement de moins de 90 jours.",
+      "source": "scripts/s351/score.py --france, local/s351/scores_france.tsv + local/s351/presse_manuelle.tsv",
+      "date_calcul": "2026-12-01"
+    },
+    "book_situations": {
+      "affichage": "8",
+      "valeur": 8,
+      "definition": "Situations présentées dans le book performance (fenêtre ouverte ou à préparer, levier opérationnel lisible). Toutes font partie des 21.",
+      "source": "Book OpportIA_Book_Cash_Marge_France_pseudonymise.md (hors repo, Commercialisation/Cabinets_Performance/), handoff S351.2",
+      "date_calcul": "2026-12-01"
+    },
+    "gisement_part": {
+      "affichage": "30 à 60 %",
+      "valeur": [0.3, 0.6],
+      "definition": "Hypothèse de calcul du gisement de stocks : 0,3 à 0,6 × le plus petit de deux écarts, à la médiane de la cohorte sectorielle et à la médiane des quatre exercices précédents de l'entreprise (en jours de CA, × CA / 360). Ce n'est pas un « meilleur niveau ».",
+      "source": "scripts/s351/score.py, l. 229-238",
+      "date_calcul": "2026-12-01"
+    },
+    "fiche_ca_tranche": {
+      "affichage": "250 à 350 M€",
+      "valeur": 279.6,
+      "definition": "Tranche pseudonymisée du CA de la société française de la fiche type (CA réel 279,6 M€, exercice clos le 31/12/2024).",
+      "source": "local/s351/ratios.jsonl (comptes déposés)",
+      "date_calcul": "2026-12-01"
+    },
+    "fiche_ca_multiple": {
+      "affichage": "1,5",
+      "valeur": 1.45,
+      "definition": "Croissance du CA de la fiche type entre les exercices 2021 et 2024 (192,5 → 279,6 M€).",
+      "source": "local/s351/ratios.jsonl",
+      "date_calcul": "2026-12-01"
+    },
+    "fiche_stocks_avant": {
+      "affichage": "88",
+      "valeur": 88.1,
+      "definition": "Rotation des stocks de la fiche type, exercice 2021, en jours de CA.",
+      "source": "local/s351/ratios.jsonl",
+      "date_calcul": "2026-12-01"
+    },
+    "fiche_stocks_apres": {
+      "affichage": "101 jours",
+      "valeur": 101.2,
+      "definition": "Rotation des stocks de la fiche type, exercice 2024, en jours de CA.",
+      "source": "local/s351/ratios.jsonl",
+      "date_calcul": "2026-12-01"
+    },
+    "fiche_stocks_mediane": {
+      "affichage": "75 jours",
+      "valeur": 75,
+      "definition": "Médiane de la rotation des stocks de la cohorte sectorielle de la fiche type (52 ETI).",
+      "source": "scripts/s351/score.py, fonction mediane(), sur local/s351/ratios.jsonl",
+      "date_calcul": "2026-12-01"
+    },
+    "fiche_bfr_avant": {
+      "affichage": "141",
+      "valeur": 140.9,
+      "definition": "BFR d'exploitation de la fiche type, exercice 2021, en jours de CA.",
+      "source": "local/s351/ratios.jsonl",
+      "date_calcul": "2026-12-01"
+    },
+    "fiche_bfr_apres": {
+      "affichage": "197 jours",
+      "valeur": 196.7,
+      "definition": "BFR d'exploitation de la fiche type, exercice 2024, en jours de CA.",
+      "source": "local/s351/ratios.jsonl",
+      "date_calcul": "2026-12-01"
+    },
+    "fiche_gisement": {
+      "affichage": "2,6 à 5,2 M€",
+      "valeur": [2.6, 5.2],
+      "definition": "Gisement de stocks de la fiche type, base historique (la plus prudente) : 30 à 60 % de (101,2 − 90,1 j, médiane 2020-2023) × 279,6 M€ / 360.",
+      "source": "scripts/s351/score.py, l. 229-238, sur local/s351/ratios.jsonl",
+      "date_calcul": "2026-12-01"
+    }
+  },
+  "chiffres_non_affiches": {
+    "_lisez_moi": "Chiffres retirés de la page le 01/12 (S355.1, tableau C1 validé par Cédric). Ne pas les réafficher sans nouvelle mesure de même définition.",
+    "situations_ouvertes": {
+      "affichage_retire": "≈ 20",
+      "definition": "« Situations ouvertes en France à un instant donné » : doublon de l'étage 21 de l'entonnoir, et « ouvertes » non vérifié (2 événements seulement de moins de 90 jours).",
+      "date_calcul": "2026-12-01"
+    },
+    "flux_surveillance_financiere": {
+      "affichage_retire": "≈ 10 / mois (11 en novembre 2026)",
+      "definition": "Non reproductible : 8, 11 ou 22 selon le barème retenu, sur la seule fenêtre du 29/10 au 24/11, premier mois de prod bruité (effet de stock de +35 à +55 %). À remesurer après la re-mesure S272.10 du 28/12.",
+      "source": "docs/sessions/rapport_s272_10_flux_mensuel.md §2 (repo EMT)",
+      "date_calcul": "2026-12-01"
+    }
+  }
+}
