@@ -183,6 +183,10 @@
     .flbl strong { color: var(--text); }
 
     /* ── VOLUME ──────────────────────────────────── */
+    .copy-mail { margin-left: 6px; padding: 2px 9px; border-radius: 6px; border: 1px solid rgba(148,163,184,.35);
+      background: transparent; color: var(--soft); font: inherit; font-size: 12px; font-style: normal; font-weight: 600; cursor: pointer; vertical-align: baseline; }
+    .copy-mail:hover { border-color: var(--soft); }
+    .copy-mail:focus-visible { outline: 2px solid var(--soft); outline-offset: 2px; }
     .stat { font-size: 34px; font-weight: 800; color: var(--title); letter-spacing: -.02em; line-height: 1.1; margin-bottom: 8px; }
 
     /* ── CONVERSION ──────────────────────────────── */
@@ -269,7 +273,7 @@
             </a>
             <a class="link" href="#fiche">Voir une fiche type</a>
           </div>
-          <p class="muted" style="margin:-8px 0 20px; font-size:14px;">Ou écrivez directement à <strong style="color:var(--text);">cchauvin@opportia.fr</strong> : secteurs, taille, régions.</p>
+          <p class="muted" style="margin:-8px 0 20px; font-size:14px;">Ou écrivez directement à <strong style="color:var(--text);">cchauvin@opportia.fr</strong> <button type="button" class="copy-mail" data-mail="cchauvin@opportia.fr">Copier l'adresse</button> : secteurs, taille, régions.</p>
           <div class="hero-meta">
             <span class="meta-pill"><strong>1 441</strong> ETI industrielles et de négoce suivies</span>
             <span class="meta-pill">Comptes relus sur quatre à cinq exercices</span>
@@ -518,7 +522,7 @@
             <div>Secteurs :</div>
             <div>Taille d'entreprise :</div>
             <div>Régions :</div>
-            <p class="note" style="margin-top:10px;">Un simple courriel à cchauvin@opportia.fr. Pas de formulaire, pas de donnée collectée sur cette page.</p>
+            <p class="note" style="margin-top:10px;">Un simple courriel à cchauvin@opportia.fr <button type="button" class="copy-mail" data-mail="cchauvin@opportia.fr">Copier l'adresse</button>. Pas de formulaire, pas de donnée collectée sur cette page.</p>
           </div>
         </div>
       </div>
@@ -587,5 +591,16 @@
     </div>
   </footer>
 
+  <script>
+    /* S358.1 : repli quand le lien mailto ne s'ouvre pas (messagerie web, aucune application de messagerie). Rien n'est envoyé ni collecté. */
+    document.querySelectorAll('.copy-mail').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var mail = b.getAttribute('data-mail');
+        var ok = function () { b.textContent = 'Adresse copiée'; setTimeout(function () { b.textContent = "Copier l'adresse"; }, 2500); };
+        if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(mail).then(ok, function () { window.prompt("Adresse à copier :", mail); }); }
+        else { window.prompt("Adresse à copier :", mail); }
+      });
+    });
+  </script>
 </body>
 </html>

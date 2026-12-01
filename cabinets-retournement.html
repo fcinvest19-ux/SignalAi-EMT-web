@@ -184,6 +184,10 @@
 
     /* ── VOLUME ──────────────────────────────────── */
     .stat-cap::first-letter { text-transform: uppercase; }
+    .copy-mail { margin-left: 6px; padding: 2px 9px; border-radius: 6px; border: 1px solid rgba(148,163,184,.35);
+      background: transparent; color: var(--soft); font: inherit; font-size: 12px; font-style: normal; font-weight: 600; cursor: pointer; vertical-align: baseline; }
+    .copy-mail:hover { border-color: var(--soft); }
+    .copy-mail:focus-visible { outline: 2px solid var(--soft); outline-offset: 2px; }
     .stat { font-size: 34px; font-weight: 800; color: var(--title); letter-spacing: -.02em; line-height: 1.1; margin-bottom: 8px; }
 
     /* ── CONVERSION ──────────────────────────────── */
@@ -267,7 +271,7 @@
             <a class="btn btn-accent" href="mailto:cchauvin@opportia.fr?subject=Trois%20situations%20%E2%80%94%20%5Bnom%20du%20cabinet%5D&amp;body=Secteurs%20%3A%20%0D%0ATaille%20d%27entreprise%20%3A%20%0D%0AR%C3%A9gions%20%3A%20%0D%0AType%20de%20situation%20%28amiable%2C%20sauvegarde%2C%20reprise%29%20%3A%20">Recevoir trois situations sur votre cœur de cible</a>
             <a class="link" href="#fiche">Voir une fiche type</a>
           </div>
-          <p class="muted" style="margin:-8px 0 20px; font-size:14px;">Ou écrivez directement à <strong style="color:var(--text);">cchauvin@opportia.fr</strong> : secteurs, taille, régions, type de situation.</p>
+          <p class="muted" style="margin:-8px 0 20px; font-size:14px;">Ou écrivez directement à <strong style="color:var(--text);">cchauvin@opportia.fr</strong> <button type="button" class="copy-mail" data-mail="cchauvin@opportia.fr">Copier l'adresse</button> : secteurs, taille, régions, type de situation.</p>
           <div class="hero-meta">
             <span class="meta-pill"><strong>4 300</strong> ETI de 250 à 4 999 salariés surveillées</span>
             <span class="meta-pill">Par mois type, <strong>une vingtaine</strong> d'ETI entrent en tension</span>
@@ -519,7 +523,7 @@
             <div>Taille d'entreprise :</div>
             <div>Régions :</div>
             <div>Type de situation (amiable, sauvegarde, reprise) :</div>
-            <p class="note" style="margin-top:10px;">Un simple courriel à cchauvin@opportia.fr. Pas de formulaire, pas de donnée collectée sur cette page.</p>
+            <p class="note" style="margin-top:10px;">Un simple courriel à cchauvin@opportia.fr <button type="button" class="copy-mail" data-mail="cchauvin@opportia.fr">Copier l'adresse</button>. Pas de formulaire, pas de donnée collectée sur cette page.</p>
           </div>
         </div>
       </div>
@@ -586,5 +590,16 @@
     </div>
   </footer>
 
+  <script>
+    /* S358.1 : repli quand le lien mailto ne s'ouvre pas (messagerie web, aucune application de messagerie). Rien n'est envoyé ni collecté. */
+    document.querySelectorAll('.copy-mail').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var mail = b.getAttribute('data-mail');
+        var ok = function () { b.textContent = 'Adresse copiée'; setTimeout(function () { b.textContent = "Copier l'adresse"; }, 2500); };
+        if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(mail).then(ok, function () { window.prompt("Adresse à copier :", mail); }); }
+        else { window.prompt("Adresse à copier :", mail); }
+      });
+    });
+  </script>
 </body>
 </html>
