@@ -1,0 +1,89 @@
+{
+  "_lisez_moi": "Source UNIQUE des chiffres de cabinets-retournement.html (S358.1, 01/12/2026). Ne jamais saisir un chiffre dans le HTML : modifier ce fichier puis lancer python3 _src/build_pages.py. Chaque chiffre porte sa valeur affichée, sa définition, sa source et sa date de calcul. Dossier _src/ non publié par GitHub Pages.",
+  "chiffres": {
+    "eti_univers": {
+      "affichage": "4 300",
+      "valeur": 4299,
+      "definition": "ETI françaises surveillées en continu, de 250 à 4 999 salariés (univers watchlist_universe).",
+      "source": "Rapport S272.3, étape 0 (4 299 rapports) ; recompté par scripts/s272/flux/s7_flux_eti_landing.sql",
+      "date_calcul": "2026-12-01"
+    },
+    "eti_ca50": {
+      "affichage": "~2 800",
+      "valeur": 2804,
+      "definition": "ETI de l'univers dont le CA groupe (borne basse) est d'au moins 50 M€.",
+      "source": "Rapport S272.8 §3 ; recompté par scripts/s272/flux/s7_flux_eti_landing.sql",
+      "date_calcul": "2026-12-01"
+    },
+    "flux_mois_type": {
+      "affichage": "une vingtaine",
+      "valeur": 22.5,
+      "definition": "ETI entrant en tension = première alerte brûlante ou chaude sur l'ETI (pas de réalerte : une entrée par ETI et par année civile), univers des ~4 300 ETI de 250 à 4 999 salariés. Médiane mensuelle 2023-2025 (p25-p75 : 16-35 ; moyenne 37,5, gonflée par le pic d'août des bilans).",
+      "source": "Backtest, scripts/s272/flux/s7_flux_eti_landing.sql (variante V_an), recoupé avec le rapport S272.8 §3 (8,7 ETI par semaine)",
+      "date_calcul": "2026-12-01"
+    },
+    "flux_mediane": {
+      "affichage": "22,5",
+      "valeur": 22.5,
+      "definition": "Valeur exacte de la médiane mensuelle ci-dessus, citée en petits caractères.",
+      "source": "Idem flux_mois_type",
+      "date_calcul": "2026-12-01"
+    },
+    "couverture_signal_b": {
+      "affichage": "47 %",
+      "valeur": 0.47,
+      "definition": "Part des défaillances d'ETI 2023-2025 où un signal de niveau B (privilège URSSAF ou Trésor, capitaux propres < ½ capital) était allumé dans les 12 mois précédant le jugement. N'est PAS « au moins un signal » (A ou B = 85 %).",
+      "source": "Rapport S272.3, phrase cible et étape 2 (B_principal, L = 12 mois)",
+      "date_calcul": "2026-10-31"
+    },
+    "avance_mediane": {
+      "affichage": "7 mois",
+      "valeur": 7.0,
+      "definition": "Avance médiane du signal de niveau B sur le jugement d'ouverture de la procédure (p25-p75 : 2,8-9,2 mois).",
+      "source": "Rapport S272.3, étape 2 (B_principal, L = 12 mois)",
+      "date_calcul": "2026-10-31"
+    },
+    "vpp_18m": {
+      "affichage": "1 ETI signalée sur 11",
+      "valeur": 0.091,
+      "definition": "Part des ETI signalées (niveau B) qui ont ouvert une procédure collective dans les 18 mois.",
+      "source": "Rapport S272.3, phrase cible et étape 3",
+      "date_calcul": "2026-10-31"
+    },
+    "taux_base_18m": {
+      "affichage": "1 sur 70",
+      "valeur": 0.014,
+      "definition": "Même probabilité pour une ETI prise au hasard dans l'univers, sur 18 mois (taux de base ≈ 0,9 % par an).",
+      "source": "Rapport S272.3, phrase cible",
+      "date_calcul": "2026-10-31"
+    },
+    "lift": {
+      "affichage": "environ 7 fois",
+      "valeur": 7.2,
+      "definition": "Lift mesuré du signal de niveau B (ETI signalées vs ETI prises au hasard). Identique à l'email de relance aux cabinets.",
+      "source": "Rapport S272.3, phrase cible",
+      "date_calcul": "2026-10-31"
+    },
+    "cas_defaillances": {
+      "affichage": "78",
+      "valeur": 78,
+      "definition": "Défaillances d'ETI 2023-2025 retenues (cas propres, sans autre procédure dans les 36 mois précédents).",
+      "source": "Rapport S272.3, étape 1",
+      "date_calcul": "2026-10-31"
+    },
+    "temoins": {
+      "affichage": "4 100",
+      "valeur": 4100,
+      "definition": "ETI témoins, sans procédure, de l'univers.",
+      "source": "Rapport S272.3, étape 1",
+      "date_calcul": "2026-10-31"
+    },
+    "book_situations": {
+      "affichage": "3",
+      "valeur": 3,
+      "definition": "Situations présentées dans la partie I du book retournement (fenêtre ouverte, événement public vérifié).",
+      "source": "Book S358 (hors repo, Commercialisation/), handoff S358",
+      "date_calcul": "2026-11-28"
+    }
+  }
+}
