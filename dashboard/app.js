@@ -711,7 +711,7 @@ function renderItem(it) {
         ${f('Entreprises', escHtml(companyNames(it.score_company_names)))}
         ${it.score_evidence_snippet ? f('Extrait', `<div class="score-text">${escHtml(it.score_evidence_snippet)}</div>`) : ''}
         ${it.score_why ? f('Pourquoi', `<div class="score-text">${escHtml(it.score_why)}</div>`) : ''}
-        ${it.score_emt_reasoning && it.score_emt_reasoning !== it.score_why ? f('Raisonnement', `<div class="score-text">${escHtml(it.score_emt_reasoning)}</div>`) : ''}
+        ${it.score_emt_reasoning ? f('Raisonnement', `<div class="score-text">${escHtml(it.score_emt_reasoning)}</div>`) : ''}
         ${it.score_next_action ? f('Action suggérée', `<div class="score-text">${escHtml(it.score_next_action)}</div>`) : ''}
         ${f('Scoré le', fmtDate(it.scored_at))}
         ${it.scored_model ? f('Modèle', escHtml(it.scored_model)) : ''}
